@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de interesse · Novo CRM imobiliário</title>
+<meta name="description" content="Estamos construindo um CRM para imobiliárias e corretores. Conte o que te atrapalha hoje e seja um dos primeiros a saber do lançamento.">
+<meta name="theme-color" content="#1976d2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Um CRM feito por quem vive o mercado imobiliário">
+<meta property="og:description" content="Entre na lista de interesse e seja um dos primeiros a saber do lançamento.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--err:#ff8a80;--metal:linear-gradient(180deg,#f6f7f8 0%,#c9cdd2 48%,#a9aeb5 52%,#e4e6e9 100%)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.btn{appearance:none;border:0;border-radius:var(--r,10px);min-height:50px;padding:0 24px;font:600 16px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--metal);color:#0b0c0d;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px -10px rgba(220,225,230,.35)}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid #e6e8eb;outline-offset:3px}
+.opt:focus-within{outline:2px solid #e6e8eb;outline-offset:2px}
+.steps{list-style:none;margin:0 0 6px;padding:0;display:flex;gap:8px}
+.steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.steps i{font-style:normal;width:26px;height:26px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600}
+.steps li.on i{background:var(--metal);color:#0b0c0d;border-color:transparent}
+.steps li.cur span{color:var(--ink)}
+.steps li:not(:last-child)::after{content:"";flex:1;height:1px;background:var(--line)}
+.stepl{font-size:13px;color:var(--mute);margin:10px 0 22px}
+.step{display:none}.step.cur{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.step h3,.done h3{font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 22px;font-size:15px}
+.f{display:grid;gap:7px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px}
+.row2{display:grid;gap:0 12px}
+@media(min-width:560px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label,.lbl{font-weight:500;font-size:14px;color:var(--ink)}
+.opc{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:16px var(--font);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:var(--r,10px);padding:12px 14px;min-height:50px;transition:border-color .15s}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.7}
+input:hover,select:hover,textarea:hover{border-color:var(--line2)}
+textarea{min-height:120px;resize:vertical}
+.err{font-size:13px;color:var(--err);display:none}
+.f.bad .err{display:block}.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--field);font-size:15px;font-weight:400;cursor:pointer;transition:border-color .15s,background .15s}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt:has(input:checked){background:var(--metal);color:#0b0c0d;border-color:transparent;font-weight:600}
+.nav{display:flex;gap:10px;margin-top:10px}.nav .btn{flex:1}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;font-weight:400;color:var(--mute)}
+.consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#c9cdd2}
+.done{text-align:center}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--metal);color:#0b0c0d;display:grid;place-items:center;margin:4px auto 18px}
+.done .ok svg{width:30px;height:30px}
+.done .btn{width:100%;margin-top:10px}
+details{margin-top:20px;text-align:left;font-size:14px;color:var(--mute)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+details pre{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;overflow-x:auto;white-space:pre-wrap;color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{margin:0 0 8px}dialog .btn{width:100%}
+.ic{width:22px;height:22px;flex:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+:root{color-scheme:light;--font:Roboto,system-ui,"Segoe UI",Arial,sans-serif;--bg:#fff;--panel:#fff;--field:#f5f7fa;--ink:#1f2933;--mute:#5f6b7a;--line:#dde3ea;--line2:#9fb0c2;--r:10px;--err:#d32f2f;--blue:#1976d2;--blue2:#1565a6;--sky:#2196f3}
+:focus-visible{outline-color:var(--blue)}
+.band :focus-visible{outline-color:#fff}
+.card :focus-visible,.card .opt:focus-within{outline-color:var(--blue)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 8px 18px -8px rgba(25,118,210,.6)}
+.btn.pri:hover{background:var(--blue2);filter:none}
+.btn.wht{background:#fff;color:var(--blue)}
+.steps li.on i{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opt:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}
+.consent input{accent-color:var(--blue)}
+.done .ok{background:var(--blue);color:#fff}
+.band{position:relative;color:#fff;background:radial-gradient(800px 480px at 90% -10%,rgba(33,150,243,.9),transparent 60%),linear-gradient(160deg,#1976d2 0%,#1565a6 100%);overflow:hidden;isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}
+header.top{max-width:1240px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px}
+.mark b{width:30px;height:30px;border-radius:8px;background:#fff;display:grid;place-items:center}
+.mark b::after{content:"";width:10px;height:10px;border-radius:2px;background:var(--blue)}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:500}
+.chip .ic{width:16px;height:16px}
+main{max-width:1240px;margin:0 auto;padding:16px 20px 56px;display:grid;gap:36px}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:64px;padding-top:48px;padding-bottom:72px}.left{position:sticky;top:40px;align-self:start}.go{display:none!important}}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0 0 18px}
+.lead{font-size:18px;color:rgba(255,255,255,.88);max-width:30em;margin:0 0 24px}
+.go{margin-bottom:8px}
+.art{margin:8px 0 0;max-width:520px}
+.art svg{width:100%;height:auto;display:block}
+.tl{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:16px}
+.tl .ic{width:44px;height:44px;padding:10px;border-radius:10px;background:#fff;color:var(--blue)}
+.tl b{display:block;font-weight:500;font-size:16px}
+.tl span{color:rgba(255,255,255,.8);font-size:14px}
+.card{color:var(--ink);background:#fff;border-radius:16px;padding:26px 20px;box-shadow:0 30px 60px -24px rgba(9,40,80,.55),0 2px 6px rgba(9,40,80,.15);scroll-margin-top:16px}
+@media(min-width:560px){.card{padding:34px}}
+.card .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.card .head h2{font-size:20px;margin:0;font-weight:500}
+.card .head span{font-size:12px;font-weight:500;color:var(--blue);background:#e3f0fc;border-radius:99px;padding:4px 10px}
+.trust{display:flex;justify-content:center;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin-top:14px}
+.trust .ic{width:14px;height:14px}
+.bens{max-width:1240px;margin:0 auto;padding:56px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+.bens div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.bens .ic{width:52px;height:52px;padding:13px;border-radius:50%;background:#e3f0fc;color:var(--blue)}
+.bens b{display:block;font-weight:500;font-size:17px}
+.bens span{font-size:14px;color:var(--mute)}
+.foot{background:#eeeeee}
+footer{max-width:1240px;margin:0 auto;padding:20px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:14px;color:var(--mute)}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.aviso{display:none;margin:4px 0 14px;padding:12px 14px;border-radius:10px;background:#fdecea;color:#b71c1c;font-size:14px}
+.aviso.on{display:block}
+.btn[disabled]{opacity:.7;cursor:wait}
+footer button{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer;min-height:44px}
+</style></head><body>
+<div class="band">
+<header class="top"><div class="mark"><b></b>Novo CRM imobiliário</div><span class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Em breve</span></header>
+<main>
+  <div class="left">
+    <h1>Um CRM feito por quem vive o mercado imobiliário.</h1>
+    <p class="lead">Estamos construindo um CRM para imobiliárias e corretores. Conte o que te atrapalha hoje e seja um dos primeiros a saber do lançamento.</p>
+    <a class="btn wht go" href="#form">Quero entrar na lista</a>
+    <div class="art"><svg viewBox="0 0 520 320" role="img" aria-label="Desenho em linhas prateadas de um prédio com algumas janelas acesas">
+<defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bbdefb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#90caf9" stop-opacity=".15"/></linearGradient>
+<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="520" height="320" fill="url(#fd)"/></mask></defs>
+<g mask="url(#m)" fill="none" stroke="url(#sv)" stroke-width="1">
+<path d="M60 300V150h90v150M80 170h50M80 195h50M80 220h50M80 245h50M80 270h50" opacity=".5"/>
+<path d="M160 300V100h70v200M175 120h40M175 145h40M175 170h40M175 195h40M175 220h40M175 245h40" opacity=".7"/>
+<rect x="283" y="73" width="24" height="24" fill="url(#gl)" stroke="none"/><rect x="343" y="73" width="24" height="24" fill="url(#gl)" stroke="none"/><rect x="313" y="133" width="24" height="24" fill="url(#gl)" stroke="none"/><rect x="373" y="163" width="24" height="24" fill="url(#gl)" stroke="none"/><rect x="283" y="193" width="24" height="24" fill="url(#gl)" stroke="none"/><rect x="403" y="223" width="24" height="24" fill="url(#gl)" stroke="none"/><rect x="343" y="253" width="24" height="24" fill="url(#gl)" stroke="none"/><rect x="250" y="40" width="180" height="260" stroke-width="1.5"/><line x1="250" y1="40" x2="430" y2="40"/><line x1="250" y1="70" x2="430" y2="70"/><line x1="250" y1="100" x2="430" y2="100"/><line x1="250" y1="130" x2="430" y2="130"/><line x1="250" y1="160" x2="430" y2="160"/><line x1="250" y1="190" x2="430" y2="190"/><line x1="250" y1="220" x2="430" y2="220"/><line x1="250" y1="250" x2="430" y2="250"/><line x1="250" y1="280" x2="430" y2="280"/><line x1="250" y1="40" x2="250" y2="300"/><line x1="280" y1="40" x2="280" y2="300"/><line x1="310" y1="40" x2="310" y2="300"/><line x1="340" y1="40" x2="340" y2="300"/><line x1="370" y1="40" x2="370" y2="300"/><line x1="400" y1="40" x2="400" y2="300"/><line x1="430" y1="40" x2="430" y2="300"/>
+<path d="M430 40l50 22v238M430 70l50 20M430 100l50 18M430 130l50 16M430 160l50 14M430 190l50 12M430 220l50 10M430 250l50 8" opacity=".6"/>
+<path d="M20 300h480" stroke-width="1.5"/></g></svg></div>
+    <ol class="tl"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><p style="margin:0"><b>Você conta como trabalha</b><span>Seu contato, o tamanho da operação e o CRM que usa hoje.</span></p></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/></svg><p style="margin:0"><b>A gente ouve as dores</b><span>As respostas guiam o que entra primeiro no produto.</span></p></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><p style="margin:0"><b>Você fica sabendo primeiro</b><span>Quem está na lista recebe o aviso antes do lançamento.</span></p></li></ol>
+  </div>
+  <section class="card" id="form" aria-live="polite">
+    <div class="head"><h2>Lista de interesse</h2><span>Leva 2 minutos</span></div>
+    <form id="f" novalidate>
+  <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></div>
+  <ol class="steps" aria-label="Etapas"><li class="on cur"><i>1</i><span>Contato</span></li><li><i>2</i><span>Operação</span></li><li><i>3</i><span>Dores</span></li></ol>
+  <p class="stepl" id="stepl">Etapa 1 de 3</p>
+
+  <div class="step cur" data-s="1">
+    <h3>Como falamos com você?</h3>
+    <p class="sub">Leva uns 2 minutos. Só os campos marcados como opcionais podem ficar em branco.</p>
+    <div class="f"><label for="nome">Nome completo</label><input type="text" id="nome" name="nome" maxlength="120" autocomplete="name" placeholder="Seu nome"><span class="err">Informe seu nome.</span></div>
+    <div class="row2">
+      <div class="f"><label for="whats">WhatsApp</label><input type="tel" id="whats" name="whatsapp" inputmode="numeric" autocomplete="tel" placeholder="(11) 91234-5678"><span class="err">Informe um WhatsApp com DDD.</span></div>
+      <div class="f"><label for="email">E-mail</label><input type="email" id="email" name="email" maxlength="200" autocomplete="email" placeholder="voce@exemplo.com.br"><span class="err">Informe um e-mail válido.</span></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="cidade">Cidade</label><input type="text" id="cidade" name="cidade" maxlength="100" autocomplete="address-level2" placeholder="Sua cidade"><span class="err">Informe a cidade.</span></div>
+      <div class="f"><label for="uf">UF</label><select id="uf" name="uf"><option value="">—</option></select><span class="err">Escolha a UF.</span></div>
+    </div>
+    <div class="f"><span class="lbl" id="perfil-l">Você é</span>
+      <div class="opts" role="radiogroup" aria-labelledby="perfil-l">
+        <label class="opt"><input type="radio" name="perfil" value="Imobiliária">Imobiliária</label>
+        <label class="opt"><input type="radio" name="perfil" value="Corretor autônomo">Corretor autônomo</label>
+      </div><span class="err">Escolha uma opção.</span></div>
+    <div class="f" id="imob-f"><label for="imob">Nome da imobiliária <span class="opc">opcional</span></label><input type="text" id="imob" name="imobiliaria" maxlength="150" autocomplete="organization"></div>
+    <div class="row2">
+      <div class="f"><label for="cargo">Cargo <span class="opc">opcional</span></label><select id="cargo" name="cargo"><option value="">—</option></select></div>
+      <div class="f"><label for="creci">CRECI <span class="opc">opcional</span></label><input type="text" id="creci" name="creci" maxlength="30" placeholder="Ex.: 123456-F"></div>
+    </div>
+  </div>
+
+  <div class="step" data-s="2">
+    <h3>Como é a sua operação?</h3>
+    <p class="sub">Isso ajuda a pensar no CRM para o seu tamanho.</p>
+    <div class="f"><span class="lbl" id="cor-l">Quantos corretores trabalham com você?</span><div class="opts" role="radiogroup" aria-labelledby="cor-l" id="o-cor"></div><span class="err">Escolha uma faixa.</span></div>
+    <div class="f"><span class="lbl" id="imv-l">Quantos imóveis tem na carteira?</span><div class="opts" role="radiogroup" aria-labelledby="imv-l" id="o-imv"></div><span class="err">Escolha uma faixa.</span></div>
+    <div class="f"><span class="lbl" id="crm-l">Qual CRM você usa hoje?</span><div class="opts" role="radiogroup" aria-labelledby="crm-l" id="o-crm"></div><span class="err">Escolha uma opção.</span></div>
+    <div class="f" id="outro-f" hidden><label for="outro">Qual?</label><input type="text" id="outro" name="crm_outro" maxlength="100"><span class="err">Conte qual CRM você usa.</span></div>
+    <div class="f" id="valor-f"><span class="lbl" id="val-l">Quanto paga por mês pelo CRM?</span><div class="opts" role="radiogroup" aria-labelledby="val-l" id="o-val"></div><span class="err">Escolha uma faixa.</span></div>
+  </div>
+
+  <div class="step" data-s="3">
+    <h3>O que te incomoda hoje?</h3>
+    <p class="sub">Escreva do seu jeito. É a parte que mais nos ajuda.</p>
+    <div class="f"><label for="dor">O que mais te incomoda no CRM que você usa hoje?</label><textarea id="dor" name="dores" maxlength="3000" placeholder="Ex.: perco leads porque não sei quem respondeu, o app trava no celular…"></textarea><span class="err">Conte pelo menos uma coisa.</span></div>
+    <div class="f"><label for="ideal">O que não pode faltar num CRM ideal? <span class="opc">opcional</span></label><textarea id="ideal" name="crm_ideal" maxlength="3000"></textarea></div>
+    <div class="f"><label class="consent"><input type="checkbox" id="lgpd" name="lgpd"><span>Concordo em receber contato sobre o lançamento e com o uso dos meus dados conforme a <a href="#" data-pol>Política de privacidade</a>.</span></label><span class="err">Precisamos do seu consentimento para continuar.</span></div>
+  </div>
+
+  <p class="aviso" id="aviso" role="alert"></p>
+  <div class="nav">
+    <button type="button" class="btn sec" id="back" hidden>Voltar</button>
+    <button type="submit" class="btn pri" id="next">Continuar</button>
+  </div>
+</form>
+
+<div class="done" id="done" hidden>
+  <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+  <h3 id="done-t">Pronto, você está na lista.</h3>
+  <p class="sub">Vamos falar com você pelo WhatsApp quando tivermos novidades. Conhece alguém que também sofre com o CRM?</p>
+  <a class="btn pri" id="share" href="#">Compartilhar no WhatsApp</a>
+  <button class="btn sec" id="again" type="button">Enviar outra resposta</button>
+</div>
+
+    <p class="trust"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Usamos seus dados só para falar do lançamento</p>
+  </section>
+</main>
+</div>
+<section class="bens"><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="17" r="3"/></svg><p style="margin:0"><b>Leads em um só lugar</b><span>Do site, dos portais e da indicação, sem se perder no caminho.</span></p></div><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><p style="margin:0"><b>Funil de vendas claro</b><span>Saber em que pé está cada cliente e quem precisa de retorno.</span></p></div><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/><path d="M9 10c.5 2 2 3.5 4 4"/></svg><p style="margin:0"><b>Perto do WhatsApp</b><span>Onde a conversa com o cliente já acontece hoje.</span></p></div><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12l2 2 4-4"/></svg><p style="margin:0"><b>Simples de usar</b><span>Para a equipe usar de verdade no dia a dia.</span></p></div></section>
+<div class="foot"><footer><span>Novo CRM imobiliário · em breve</span><button type="button" data-pol>Política de privacidade</button></footer></div>
+<dialog id="pol">
+  <h3>Política de privacidade</h3>
+  <p>Texto a definir com o jurídico. Deve dizer quais dados coletamos, para quê (contato sobre o lançamento e pesquisa de produto), por quanto tempo guardamos, com quem compartilhamos e como pedir a exclusão.</p>
+  <form method="dialog"><button class="btn pri">Fechar</button></form>
+</dialog>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const UF='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+$('#uf').innerHTML+=UF.map(u=>`<option>${u}</option>`).join('');
+$('#cargo').innerHTML+=['Dono ou sócio','Gestor ou gerente','Corretor','Recepção ou atendimento','Outro'].map(c=>`<option>${c}</option>`).join('');
+const grp=(id,name,arr)=>$(id).innerHTML=arr.map(v=>`<label class="opt"><input type="radio" name="${name}" value="${v}">${v}</label>`).join('');
+grp('#o-cor','corretores',['Só eu','2 a 5','6 a 15','16 a 50','Mais de 50']);
+grp('#o-imv','imoveis',['Até 50','51 a 200','201 a 500','501 a 1.000','Mais de 1.000']);
+grp('#o-crm','crm',['Kenlo','Univen','ImobiBrasil','Jetimob','Planilha','Nenhum','Outro']);
+grp('#o-val','valor',['Até R$ 100','R$ 101 a 300','R$ 301 a 600','R$ 601 a 1.000','Mais de R$ 1.000','Prefiro não dizer']);
+const f=$('#f');let s=1;const names=['Contato','Operação','Dores'];
+const show=()=>{
+ $$('.step').forEach(e=>e.classList.toggle('cur',+e.dataset.s===s));
+ $$('.steps li').forEach((e,i)=>{e.classList.toggle('on',i<s);e.classList.toggle('cur',i===s-1)});
+ $('#stepl').textContent=`Etapa ${s} de 3 · ${names[s-1]}`;
+ $('#back').hidden=s===1;
+ $('#next').textContent=s===3?'Entrar na lista':'Continuar';
+};
+f.addEventListener('change',e=>{
+ if(e.target.name==='perfil')$('#imob-f').hidden=f.perfil.value!=='Imobiliária';
+ if(e.target.name==='crm'){const v=f.crm.value;$('#outro-f').hidden=v!=='Outro';$('#valor-f').hidden=v==='Nenhum'||v==='Planilha';}
+ e.target.closest('.f')?.classList.remove('bad');
+});
+f.addEventListener('input',e=>e.target.closest('.f')?.classList.remove('bad'));
+$('#whats').addEventListener('input',e=>{
+ const d=e.target.value.replace(/\D/g,'').slice(0,11),k=d.length>10?7:6;let o='';
+ if(d.length)o='('+d.slice(0,2);if(d.length>2)o+=') '+d.slice(2,k);if(d.length>k)o+='-'+d.slice(k);
+ e.target.value=o;
+});
+const check=()=>{
+ const st=$(`.step[data-s="${s}"]`);let first=null;
+ const mark=(el,c)=>{if(c){el.closest('.f').classList.add('bad');first=first||el}};
+ if(s===1){
+  mark($('#nome'),!$('#nome').value.trim());
+  mark($('#whats'),$('#whats').value.replace(/\D/g,'').length<10);
+  mark($('#email'),!/^\S+@\S+\.\S+$/.test($('#email').value));
+  mark($('#cidade'),!$('#cidade').value.trim());
+  mark($('#uf'),!$('#uf').value);
+  mark(st.querySelector('[name=perfil]'),!f.perfil.value);
+ }
+ if(s===2){
+  ['corretores','imoveis','crm'].forEach(n=>mark(st.querySelector(`[name=${n}]`),!f[n].value));
+  if(f.crm.value==='Outro')mark($('#outro'),!$('#outro').value.trim());
+  if(!$('#valor-f').hidden)mark(st.querySelector('[name=valor]'),!f.valor.value);
+ }
+ if(s===3){mark($('#dor'),!$('#dor').value.trim());mark($('#lgpd'),!$('#lgpd').checked);}
+ if(first)first.focus();
+ return !first;
+};
+const top=()=>$('#form').scrollIntoView({block:'start'});
+const aviso=t=>{$('#aviso').textContent=t||'';$('#aviso').classList.toggle('on',!!t)};
+const utm=new URLSearchParams(location.search);
+const enviar=async data=>{
+ const c=window.LISTA_CONFIG||{};
+ if(!c.supabaseUrl||!c.supabaseKey)throw new Error('config');
+ const h={'Content-Type':'application/json',apikey:c.supabaseKey,Prefer:'return=minimal'};
+ if(c.supabaseKey.startsWith('eyJ'))h.Authorization='Bearer '+c.supabaseKey;
+ const r=await fetch(c.supabaseUrl.replace(/\/$/,'')+'/rest/v1/lista_espera',{method:'POST',headers:h,body:JSON.stringify(data)});
+ if(r.status===409)return 'repetido';
+ if(!r.ok)throw new Error('http '+r.status);
+ return 'ok';
+};
+const pronto=repetido=>{
+ $('#done-t').textContent=repetido?'Você já estava na lista.':'Pronto, você está na lista.';
+ f.hidden=true;$('#done').hidden=false;top();
+};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ aviso('');
+ if(!check())return;
+ if(s<3){s++;show();top();return}
+ if(f.site.value){pronto(false);return}
+ const fd=Object.fromEntries(new FormData(f));
+ const t=v=>(v||'').trim()||null;
+ const data={
+  nome:t(fd.nome),whatsapp:fd.whatsapp.replace(/\D/g,''),email:t(fd.email).toLowerCase(),
+  cidade:t(fd.cidade),uf:fd.uf,perfil:fd.perfil,
+  imobiliaria:fd.perfil==='Imobiliária'?t(fd.imobiliaria):null,
+  cargo:t(fd.cargo),creci:t(fd.creci),
+  corretores:fd.corretores,imoveis:fd.imoveis,crm:fd.crm,
+  crm_outro:fd.crm==='Outro'?t(fd.crm_outro):null,
+  valor:$('#valor-f').hidden?null:t(fd.valor),
+  dores:t(fd.dores),crm_ideal:t(fd.crm_ideal),lgpd_aceito:true,
+  utm_source:t(utm.get('utm_source')),utm_medium:t(utm.get('utm_medium')),utm_campaign:t(utm.get('utm_campaign'))
+ };
+ const b=$('#next');b.disabled=true;$('#back').disabled=true;b.textContent='Enviando…';
+ try{pronto(await enviar(data)==='repetido')}
+ catch(err){console.error(err);aviso('Não conseguimos enviar agora. Confira sua internet e tente de novo em instantes.')}
+ finally{b.disabled=false;$('#back').disabled=false;show()}
+});
+$('#back').addEventListener('click',()=>{aviso('');s=Math.max(1,s-1);show()});
+$('#again').addEventListener('click',()=>{aviso('');f.reset();$$('.f.bad').forEach(e=>e.classList.remove('bad'));$('#outro-f').hidden=true;$('#valor-f').hidden=false;$('#imob-f').hidden=false;s=1;show();f.hidden=false;$('#done').hidden=true});
+const msg='Estão lançando um CRM feito para imobiliárias e corretores. Entrei na lista de interesse: ';
+$('#share').href='https://wa.me/?text='+encodeURIComponent(msg+location.href.split('#')[0]);
+const pol=$('#pol');
+$$('[data-pol]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();try{pol.showModal()}catch(_){pol.setAttribute('open','')}}));
+show();
+}
+</script></body></html>
